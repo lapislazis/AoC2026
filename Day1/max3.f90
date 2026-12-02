@@ -8,7 +8,6 @@ program max_3
     logical, allocatable :: used(:)
 
     open(newunit=io, file="input.txt", status="old", action="read", iostat=ios)
-    if (ios /= 0) stop 'invalid file'
 
     x = 0
     do
@@ -41,8 +40,8 @@ program max_3
        used = used .or. (output == output(k))
     end do
 
-!    print *, "Common list (check)"
-!    print *, com
+    print *, "Common list (check)"
+    print *, com
 
     m = com(1) * com(2) * com(3)
     print *, m
